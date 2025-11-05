@@ -1,24 +1,22 @@
+// lib/main.dart
 import 'package:flutter/material.dart';
-import 'package:football_news/menu.dart';
+import 'package:football_news/screens/menu.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const FootballNewsApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class FootballNewsApp extends StatelessWidget {
+  const FootballNewsApp({super.key});
 
-  // Root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Football News',
       theme: ThemeData(
-        // Sesuai tutorial: gunakan ColorScheme dari Swatch dan set secondary.
         colorScheme: ColorScheme.fromSwatch(primarySwatch: Colors.blue)
-            .copyWith(secondary: Colors.blueAccent[400]),
+            .copyWith(secondary: Colors.blueAccent),
       ),
-      // Penting: jangan pakai const di sini karena MyHomePage tidak const.
       home: MyHomePage(),
     );
   }
