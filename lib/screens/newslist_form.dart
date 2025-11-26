@@ -1,6 +1,15 @@
+<<<<<<< HEAD
 // lib/screens/newslist_form.dart
 import 'package:flutter/material.dart';
 import 'package:football_news/widgets/left_drawer.dart';
+=======
+import 'package:flutter/material.dart';
+import 'package:football_news/widgets/left_drawer.dart';
+import 'dart:convert';
+import 'package:provider/provider.dart';
+import 'package:pbp_django_auth/pbp_django_auth.dart';
+import 'package:football_news/screens/menu.dart';
+>>>>>>> 8156033 (Tutorial 9)
 
 class NewsFormPage extends StatefulWidget {
   const NewsFormPage({super.key});
@@ -28,6 +37,10 @@ class _NewsFormPageState extends State<NewsFormPage> {
 
   @override
   Widget build(BuildContext context) {
+<<<<<<< HEAD
+=======
+    final request = context.watch<CookieRequest>();
+>>>>>>> 8156033 (Tutorial 9)
     return Scaffold(
       appBar: AppBar(
         title: const Center(child: Text('Form Tambah Berita')),
@@ -134,6 +147,7 @@ class _NewsFormPageState extends State<NewsFormPage> {
                     style: ButtonStyle(
                         backgroundColor:
                             MaterialStateProperty.all(Colors.indigo)),
+<<<<<<< HEAD
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
                         showDialog(
@@ -163,6 +177,34 @@ class _NewsFormPageState extends State<NewsFormPage> {
                           },
                         );
                         _formKey.currentState!.reset();
+=======
+                    onPressed: () async {
+                      if (_formKey.currentState!.validate()) {
+                        final response = await request.postJson(
+                          "http://localhost:8000/create-flutter/",
+                          jsonEncode({
+                            "title": _title,
+                            "content": _content,
+                            "category": _category,
+                            "thumbnail": _thumbnail,
+                            "is_featured": _isFeatured,
+                          }),
+                        );
+                        if (!mounted) return;
+                        if (response['status'] == 'success') {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text("News successfully saved!")),
+                          );
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(builder: (_) => MyHomePage()),
+                          );
+                        } else {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text(response['message'] ?? "Something went wrong, please try again.")),
+                          );
+                        }
+>>>>>>> 8156033 (Tutorial 9)
                       }
                     },
                     child: const Text(
